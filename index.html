@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>PegaMosca</title>
+
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+  <div id="container" class="container">
+    <!--INTRO-->
+    <div id="intro" class="background">
+      <div id="displayScore" class="display-score">
+        <div src="" alt="" class="rankIcon"></div>
+        <div class="title">
+          Score
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Num.</th>
+              <th>Nome</th>
+              <th>Pontos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!--
+          Espaço Reservado para a HTML gerada 
+          pelo javascript do RankManager.js
+          -->
+          </tbody>
+        </table>
+      </div>
+      <div id="playerName" class="input-name input-text">
+        <label for="playername">
+          Nome: *</label>
+        <input type="text" name="playername" value="" placeholder="Digite o nome do jogador aqui">
+        <span class="msg-error"></span>
+      </div>
+
+      <input type="button" class="btn btn-iniciar disabled" id="btnIniciar" value="Iniciar" />
+    </div>
+
+    <!--GAMEHUD-->
+    <div id="stage" class="background hide">
+      <div id="gameHud" class="game-hud">
+        <input type="button" id="btnPause" class="btn btn-pause paused-disabled" value="" />
+        <span id="gameTime" class="game-time">00:00</span>
+        <span id="playerScore" class="game-score">00</span>
+        <div id="hpBar">
+          <span id="hpText">HP</span>
+          <div id="hpBarNivel"></div>
+        </div>
+      </div>
+      <!--SCREEN_EFFECTS-->
+      <div id="screenEffects">
+        <div id="blackScreen" class="black-screen hide"></div>
+      </div>
+
+      <!--MAIN-->
+      <div id="main" class="main"></div>
+
+    </div>
+
+    <!--GAME_OVER-->
+    <div id="gameOver" class="background hide">
+      <span id="gameOverText" class="gameOverText">Game Over</span>
+      <input type="button" value="OK" class="btn">
+    </div>
+  </div>
+
+
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
