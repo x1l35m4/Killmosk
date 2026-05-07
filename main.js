@@ -8,7 +8,7 @@ window.onload = () => {
   const initialWidth = window.visualViewport.width;
 
   const computedStyle = window.getComputedStyle(document.documentElement);
-  document.documentElement.style.setProperty('--width-cap', '240px')
+  document.documentElement.style.setProperty('--width-cap', '480px')
   
   const widthCap = computedStyle.getPropertyValue("--width-cap");
   const heightCap = computedStyle.getPropertyValue("--height-cap");
@@ -73,11 +73,11 @@ window.onload = () => {
   let dt = DT_DEFAULT;
   let playing = false;
   let paused = true;
-  const timeDefault = [1, 0, 0];
+  const TIME_DEFAULT = [0, 10, 0];
   let time = [0, 0, 0];
   const insetos = [];
-  const stages = { INTRO: "INTRO", GAME: "GAME" };
-  let currentStage = stages.GAME;
+  const STAGES = { INTRO: "INTRO", GAME: "GAME" };
+  let currentStage = STAGES.GAME;
 
   LocalStorageManager.startLocalstorageKeyRank();
   RankManager.gerarTabela();
@@ -180,7 +180,7 @@ window.onload = () => {
 
   function gamePause() {
     //console.log(currentStage);
-    if (currentStage != stages.GAME) return;
+    if (currentStage != STAGES.GAME) return;
 
     if (paused) {
       paused = false;
@@ -268,25 +268,27 @@ window.onload = () => {
   }
 
   function start() {
+    console.log("fc-start");
     if (!nameIsValid()) return;
     reset();
-    currentStage = stages.GAME;
+    currentStage = STAGES.GAME;
     //console.log(currentStage);
 
     player1.nome = getInputNameValue();
     playing = true;
     paused = false;
-    time = Array.from(timeDefault);
+    time = Array.from(TIME_DEFAULT);
     intro.classList.add("hide");
     stage.classList.remove('hide');
   }
 
   function reset() {
+    console.log("fc-reset")
     finalizeRoundAndUpdateRanking()
-    currentStage = stages.INTRO
+    currentStage = STAGES.INTRO
     playing = false;
     paused = false;
-    time = Array.from(timeDefault);
+    time = Array.from(TIME_DEFAULT);
     player1.resetHp()
     intro.classList.remove("hide");
     stage.classList.add('hide');
@@ -383,7 +385,6 @@ window.onload = () => {
     }
 
     if (time[0] < 0) {
-      aqui
       reset();
     }
   }
