@@ -2,26 +2,26 @@
     --white: #fdfdfd;
     --black: #030303;
     --black-alpha: rgba(0, 0, 0, 0.8);
-    --gray:#353535;
+    --gray: #353535;
     --yellow: #ffff00;
-    --blue:#4444cc;
+    --blue: #4444cc;
     --green-correct: #0f5;
     --green: #5c5;
     --red-error: #f50;
-
+    
     --border-correct: 2px solid var(--green-correct);
     --border-error: 2px solid var(--red-error);
     --border-radion-default: 10px;
     
-    --z-stage: 10;
-    --z-background: 20;
+    --z-scene: 10;
     --z-enemy-dead: 30;
     --z-enemy: 40;
     --z-transition: 50;
-    --z-hud: 10000;
-
-    --width-cap:480px;
-    --height-cap:900px;
+    --z-hud: 500;
+    --z-backdrop: 1000;
+    
+    --width-cap: 480px;
+    --height-cap: 900px;
 }
 
 * {
@@ -38,8 +38,8 @@ body {
 .container {
     overflow: hidden;
     position: fixed;
-    transform: translate(-50%, -50%);
-    top: 50%;
+    transform: translate(-50%, 0%);
+    top: 0%;
     left: 50%;
     width: 100vw;
     height: 100vh;
@@ -51,10 +51,14 @@ body {
 
 /* Background-image das telas */
 #intro {
+    background-size: auto;
+    background-repeat: repeat;
     background-image: url('/assets/img/stages/intro-bg.png');
 }
 
 #stage {
+    background-size: auto;
+    background-repeat: repeat;
     background-image: url('/assets/img/stages/stage-bg.png');
 }
 
@@ -65,7 +69,7 @@ input,
     pointer-events: all;
 }
 
-input[type="text"]{
+input[type="text"] {
     border-radius: var(--border-radion-default);
     padding: 5px;
 }
@@ -75,7 +79,8 @@ input[type="text"]::placeholder {
     text-align: center;
 }
 
-.game-hud {
+
+.scene-hud {
     width: 100%;
     height: 100px;
     z-index: var(--z-hud);
@@ -91,7 +96,7 @@ input[type="text"]::placeholder {
     position: absolute;
     transform: translate(-50%, -50%);
     left: 50%;
-    top: 200px;
+    top: 20%;
     z-index: var(--z-hud);
     min-width: 250px;
     min-height: 150px;
@@ -103,9 +108,9 @@ input[type="text"]::placeholder {
     padding: 10px;
 }
 
-.rankIcon{
+.rankIcon {
     width: 100%;
-    height:64px;
+    height: 64px;
     background-image: url("../img/hud/trofeu123.png");
     background-size: contain;
     background-repeat: no-repeat;
@@ -147,6 +152,17 @@ td {
     font-size: 1.5rem;
 }
 
+#gameHud{
+    width: 100%;
+height: 100px;
+z-index: var(--z-hud);
+position: fixed;
+top: 0px;
+left: 0px;
+color: var(--white);
+font-size: 2rem;
+background-color: var(--black-alpha);
+}
 
 .game-score {
     font-size: 1.5rem;
@@ -195,13 +211,13 @@ td {
     position: absolute;
     transform: translateX(50%);
     right: 50%;
-    bottom: 200px;
+    bottom: 20%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: var(--black);
-    padding: 20px;    
+    padding: 20px;
 }
 
 
@@ -232,7 +248,7 @@ td {
     height: 64px;
     position: absolute;
     right: 50%;
-    bottom: 100px;
+    bottom: 10%;
     transform: translateX(50%);
     background-color: var(--blue);
     color: var(--white);
@@ -244,15 +260,18 @@ td {
     background-color: rgba(255, 255, 255, 0.7);
 }
 
-.background {
-    z-index: var(--z-background);
-    position: relative;
+.scene {
+    position: fixed;
     left: 0px;
     top: 0px;
     width: 100%;
     height: 100%;
-    background-size: auto;
-    background-repeat: repeat;
+}
+
+.backdrop{
+    z-index: var(--z-backdrop);
+    pointer-events: none;
+    background-color: var(--black);
 }
 
 #screenEffects {
@@ -347,7 +366,9 @@ td {
     background-color: #ff0;
 }
 
+
 #gameOver {
+    z-index: var(--hud);
     background-color: var(--black);
     padding: 5px;
     pointer-events: all;
@@ -355,7 +376,7 @@ td {
 
 #gameOver .gameOverText {
     position: absolute;
-    color: var(--white);
+    color: var(--red-error);
     font-size: 3rem;
     transform: translate(-50%, -50%);
     left: 50%;
