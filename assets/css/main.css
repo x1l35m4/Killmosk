@@ -32,7 +32,9 @@
 }
 
 body {
+    overflow: hidden;
     background-color: var(--black);
+    scale: 1;
 }
 
 .container {

@@ -67,6 +67,11 @@ window.onload = () => {
     console.error('Promise rejeitada:', e.reason);
   });
   
+  window.addEventListener("resize", () => {
+    //container.style.transform = `scale(${window.innerWidth / 900})`;
+    //container.style.transformOrigin = "top left";
+  });
+  
   
   //showNames();
   
@@ -160,6 +165,8 @@ window.onload = () => {
         player1.hp--;
         randomY(inseto);
       }
+      let rotate = inseto.style.getPropertyValue("transform")
+      console.log(rotate);
       setPositionX(inseto, px + (2 * dt));
       
     });
