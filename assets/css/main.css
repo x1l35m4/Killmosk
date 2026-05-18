@@ -307,7 +307,7 @@ background-color: var(--black-alpha);
 }
 
 .enemy {
-    transform: rotate(90deg);
+    transform: rotate(0deg);
     position: fixed;
     left: 0px;
     top: 0px;
