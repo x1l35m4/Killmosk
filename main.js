@@ -268,15 +268,17 @@ window.onload = () => {
   }
   
   function randomPositionX(entity) {
-    const width = Number.parseInt(getComputedStyle(container).width);
+    const width = Number.parseInt(getComputedStyle(main).width);
     let newX = Math.random() * width;
     
     entity.style.left = `${newX}px`;
   }
   
   function randomPositionY(entity) {
-    const height = Number.parseInt(getComputedStyle(container).height);
+    const height = Number.parseInt(getComputedStyle(main).height);
     let newY = Math.random() * height;
+    console.log("height: ", height)
+    
     entity.style.top = `${newY}px`
   }
   

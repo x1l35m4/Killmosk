@@ -298,9 +298,11 @@ background-color: var(--black-alpha);
 
 
 .main {
-    position: absolute;
+    border: 0px solid #f00;
+    position: relative;
+    height: 640px;
     left: 0px;
-    top: 0px;
+    top: 150px;
     filter: none;
     transition: 500ms all linear;
     opacity: 100%;
@@ -308,7 +310,7 @@ background-color: var(--black-alpha);
 
 .enemy {
     transform: rotate(0deg);
-    position: fixed;
+    position: absolute;
     left: 0px;
     top: 0px;
     width: 96px;
