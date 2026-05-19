@@ -5,10 +5,13 @@ import LocalStorageManager from "./assets/js/LocalStorageManager.js";
 
 import { AudioSystem } from './assets/js/behaviors/ApiWebAudio.js';
 
+import {soundEffects} from './assets/js/behaviors/Sounds.js';
+
 window.onload = () => {
   
   //parou aqui
-  AudioSystem.play("moskSe");
+  AudioSystem.play(soundEffects[0]);
+  
   const initialHeight = window.visualViewport.height;
   const initialWidth = window.visualViewport.width;
   
