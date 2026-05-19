@@ -3,7 +3,12 @@ import Player from "./assets/js/Player.js"
 import RankManager from "./assets/js/RankManager.js"
 import LocalStorageManager from "./assets/js/LocalStorageManager.js";
 
+import { AudioSystem } from './assets/js/behaviors/ApiWebAudio.js';
+
 window.onload = () => {
+  
+  //parou aqui
+  AudioSystem.play("moskSe");
   const initialHeight = window.visualViewport.height;
   const initialWidth = window.visualViewport.width;
   
