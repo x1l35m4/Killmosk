@@ -5,7 +5,7 @@ import LocalStorageManager from "./assets/js/LocalStorageManager.js";
 
 import { AudioSystem } from './assets/js/behaviors/ApiWebAudio.js';
 
-import {soundEffects} from './assets/js/behaviors/Sounds.js';
+import { soundEffects } from './assets/js/behaviors/Sounds.js';
 
 window.onload = () => {
   
@@ -91,6 +91,7 @@ window.onload = () => {
    */
   
   let cicle = 0;
+  let maxVel = 2;
   const player1 = new Player("player");
   const DT_DEFAULT = 1;
   let dt = DT_DEFAULT;
@@ -182,29 +183,32 @@ window.onload = () => {
       //inseto.style.transform = `rotate(${rotate}deg)`;
       
       //Possivel bug, onde dt=0 esta resetando a posição x/y para Zero
-      let newPx = (px + 2 * Math.cos(rotate * (Math.PI / 180))) * dt;
-      let newPy = (py + 2 * Math.sin(rotate * (Math.PI / 180))) * dt;
-      
-      
-      
-      if (newPx > 500) {
-        newPx = -150;
-        player1.hp--;
-        randomY(inseto);
+      if (!paused) {
+        let newPx = (px + maxVel * Math.cos(rotate * (Math.PI / 180))) * dt;
+        let newPy = (py + maxVel * Math.sin(rotate * (Math.PI / 180))) * dt;
+        
+        
+        
+        
+        if (newPx > 500) {
+          newPx = -150;
+          player1.hp--;
+          randomY(inseto);
+        }
+        /*else if (newPx < 0) {
+               newPx = 50
+             }
+        */
+        /*
+        if (newPy < 0) {
+          newPy = 300
+        } else if (newPy > 300) {
+            newPy = 0;
+        }*/
+        
+        setPositionX(inseto, newPx);
+        setPositionY(inseto, newPy);
       }
-      /*else if (newPx < 0) {
-             newPx = 50
-           }
-      */
-      /*
-      if (newPy < 0) {
-        newPy = 300
-      } else if (newPy > 300) {
-          newPy = 0;
-      }*/
-      
-      setPositionX(inseto, newPx);
-      setPositionY(inseto, newPy);
       
     });
     
